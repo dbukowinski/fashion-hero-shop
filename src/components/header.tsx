@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SearchIcon, UserIcon, CartIcon, MenuIcon, CloseIcon, HeartIcon } from "./icons";
@@ -21,10 +21,22 @@ interface HeaderProps {
 export function Header({ onCartOpen, cartCount = 0, wishlistCount = 0 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user } = useAuth();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="bg-white sticky top-0 z-50 border-b border-black/5">
+    <header
+      className={cn(
+        "bg-white sticky top-0 z-50 border-b transition-shadow duration-300",
+        scrolled ? "border-black/10 shadow-sm" : "border-black/5"
+      )}
+    >
       <nav className="mx-auto flex h-14 items-center px-4 lg:px-8 relative">
         {/* Mobile menu button */}
         <button

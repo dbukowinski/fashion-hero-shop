@@ -122,10 +122,10 @@ export function ProductInfo({ product }: ProductInfoProps) {
 
       {/* Price */}
       <div className="flex items-center gap-3">
-        <span className="text-lg font-medium text-charcoal">{product.price} zl</span>
+        <span className="text-lg font-medium text-charcoal">{product.price} zł</span>
         {product.originalPrice && (
           <span className="text-sm text-warm-gray line-through">
-            {product.originalPrice} zl
+            {product.originalPrice} zł
           </span>
         )}
       </div>
@@ -169,13 +169,13 @@ export function ProductInfo({ product }: ProductInfoProps) {
         disabled={!selectedSize}
         className="w-full py-4 bg-charcoal text-white text-[12px] font-medium uppercase tracking-[0.6px] rounded-full hover:bg-charcoal-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        {selectedSize ? "ADD TO CART - " + product.price + " zl" : "SELECT A SIZE"}
+        {selectedSize ? `ADD TO CART — ${product.price} zł` : "SELECT A SIZE"}
       </button>
 
       {/* Shipping info */}
       <div className="flex flex-col gap-2 pt-2 border-t border-border">
         <p className="text-xs text-warm-gray">
-          Free Shipping on Orders over 299 zl
+          Free Shipping on Orders over 299 zł
         </p>
         <p className="text-xs text-warm-gray">
           Estimated delivery: {deliveryDate}
